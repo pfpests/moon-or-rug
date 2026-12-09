@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+/* MOON OR RUG / SWARM VERDICT — canon palette (DISENO.md §2).
+   Navy table, one lit card, lime = MOON only, red = RUG only.
+   No purple crypto gradients. No glassmorphism. */
+
+@theme inline {
+  --color-mesa: #070b14;
+  --color-card: #0e1626;
+  --color-edge: #1e2c47;
+  --color-ink: #e8eef9;
+  --color-mute: #8fa3c4;
+  --color-moon: #c8ff1f;
+  --color-rug: #ff3b30;
+  --color-gold: #d9a441;
+  --color-pink: #ff2e9a;
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-apfel);
+  --font-mono: var(--font-space-mono);
+  --font-tag: var(--font-caveat);
+}
+
+html {
+  background: #070b14;
+}
+
+body {
+  background: #070b14;
+  color: #e8eef9;
+  font-family: var(--font-apfel), system-ui, sans-serif;
+  /* The wall: the navy is a wall the swarm has been at — faint spray
+     ghosts in the corners, nothing that fights the content. */
+  background-image:
+    radial-gradient(420px 300px at 6% -2%, rgba(255, 46, 154, 0.055), transparent 70%),
+    radial-gradient(520px 380px at 97% 10%, rgba(200, 255, 31, 0.05), transparent 70%),
+    radial-gradient(640px 520px at 50% 118%, rgba(38, 84, 160, 0.12), transparent 70%);
+  background-attachment: fixed;
+}
+
+@keyframes fuse-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-1.5px) rotate(-0.4deg); }
+  75% { transform: translateX(1.5px) rotate(0.4deg); }
+}
+.shake {
+  animation: fuse-shake 0.28s linear infinite;
+}
+
+@keyframes stamp-in {
+  0% { transform: scale(2.2) rotate(-14deg); opacity: 0; }
+  60% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+.stamp {
+  animation: stamp-in 0.35s ease-out both;
+}
+
+@keyframes rise-in {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.rise {
+  animation: rise-in 0.3s ease-out both;
+}
+
+/* ---- Constant life (decide phase) ---- */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018); }
+}
+.breathe {
+  animation: breathe 3.4s ease-in-out infinite;
+}
+
+@keyframes spark-flicker {
+  0%, 100% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+  18% { transform: scale(1) rotate(40deg); opacity: 1; }
+  36% { transform: scale(0.4) rotate(80deg); opacity: 0.2; }
+  57% { transform: scale(0.9) rotate(120deg); opacity: 0.9; }
+  78% { transform: scale(0.3) rotate(160deg); opacity: 0; }
+}
+.spark {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #ffd23e;
+  box-shadow: 0 0 8px 2px rgba(255, 190, 40, 0.55);
+  animation: spark-flicker 0.9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sweat-fall {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(64px) scale(1); opacity: 0; }
+}
+.sweat-drop {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 50% 50% 60% 60%;
+  background: #7cc4ff;
+  animation: sweat-fall 0.85s cubic-bezier(0.5, 0, 1, 0.6) infinite;
+  pointer-events: none;
+}
+
+/* ---- Card entrance: the SLAP-IN (graffiti skin) ----
+   A sticker slapped onto the wall: it arrives fast and slightly
+   rotated, hits with a squash, overshoots the other way, and settles
+   at its resting tilt. The physics stay studio (spring, one bounce),
+   the costume is street. */
+@keyframes card-in {
+  0% { transform: translateY(-30px) scale(1.07) rotate(-2.8deg); opacity: 0; }
+  52% { transform: translateY(2px) scale(0.99, 0.97) rotate(0.6deg); opacity: 1; }
+  74% { transform: translateY(-2px) scale(1.004) rotate(-1deg); opacity: 1; }
+  100% { transform: translateY(0) scale(1) rotate(-0.5deg); opacity: 1; }
+}
+.card-in {
+  animation: card-in 0.42s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+/* ============================================================
+   GRAFFITI / STICKER SYSTEM (founder's art direction, 2026-12-08)
+   The swarm is street: cards are stickers slapped on a navy wall,
+   headlines are marker-and-spray, stamps are tags. THE LIMIT:
+   figures and the record stay clean mono on quiet ground — if a
+   number can't be read at a glance, the graffiti went too far.
+   ============================================================ */
+
+/* A sticker on the wall: thick pale edge (the sticker's paper rim),
+   a hard offset shadow (paper lift), a resting micro-tilt. */
+.sticker-card {
+  border: 3px solid #f2f6ff;
+  box-shadow:
+    0 0 0 2px rgba(7, 11, 20, 0.9),
+    10px 14px 0 rgba(0, 0, 0, 0.42),
+    0 26px 54px rgba(0, 0, 0, 0.5);
+  transform: rotate(-0.5deg);
+}
+/* The reveal card rests at the opposite tilt — two stickers on the
+   same wall never sit at the same angle. */
+.sticker-card-r {
+  border: 3px solid #f2f6ff;
+  box-shadow:
+    0 0 0 2px rgba(7, 11, 20, 0.9),
+    -9px 13px 0 rgba(0, 0, 0, 0.42),
+    0 26px 54px rgba(0, 0, 0, 0.5);
+  transform: rotate(0.45deg);
+}
+
+/* Headline graffiti treatment: house display, heavy outline, a hard
+   offset shadow in spray pink (or lime). Layer offset like a marker
+   pass over a spray pass. */
+.graf {
+  -webkit-text-stroke: 2px rgba(7, 11, 20, 0.92);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #ff2e9a;
+}
+.graf-lime {
+  -webkit-text-stroke: 2px rgba(7, 11, 20, 0.92);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #c8ff1f;
+}
+.graf-sm {
+  -webkit-text-stroke: 1.4px rgba(7, 11, 20, 0.92);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 #ff2e9a;
+}
+
+/* A piece of tape with handwriting on it — the swarm's tags.
+   For WORDS, never for figures. */
+.tag-tape {
+  display: inline-block;
+  font-family: var(--font-caveat), cursive;
+  line-height: 1;
+  color: #0a0f1e;
+  background: linear-gradient(100deg, rgba(200, 255, 31, 0.95), rgba(200, 255, 31, 0.85));
+  padding: 0.08em 0.6em 0.16em;
+  transform: rotate(-2.5deg);
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.4);
+  clip-path: polygon(1% 10%, 99% 0%, 100% 86%, 97% 100%, 2% 97%, 0% 32%);
+}
+.tag-tape-pink {
+  background: linear-gradient(100deg, rgba(255, 46, 154, 0.95), rgba(255, 46, 154, 0.85));
+  color: #fff;
+}
+/* When the active language's script isn't covered by Caveat Brush
+   (Cyrillic, Arabic, CJK, Thai, Devanagari…), tape tags keep the
+   tape but the lettering falls back to the display stack — glyphs
+   first, handwriting second. Layout and color never change. */
+.tag-safe {
+  font-family: var(--font-syne), system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+/* A tilted chip for small DATA labels (timestamps, attribution):
+   the tape costume, but the type stays mono — data is data. */
+.tag-chip {
+  transform: rotate(-1.6deg);
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Buttons as stickers: hard shadow that collapses when pressed —
+   the slap you feel in the thumb. */
+.sticker-btn {
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.55);
+}
+.sticker-btn:active {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* A spray splat bursting in behind a stamp — impact, measured:
+   one splat per stamp, never a pattern. */
+@keyframes splat-in {
+  0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  55% { transform: scale(1.14) rotate(2deg); opacity: 0.85; }
+  100% { transform: scale(1) rotate(0deg); opacity: 0.75; }
+}
+.splat-in {
+  animation: splat-in 0.38s ease-out 0.08s both;
+}
+
+/* MOON spray trail: lime mist dots rising and dissolving behind
+   the creature as it lifts off. */
+@keyframes spray-rise {
+  0% { transform: translateY(12px) scale(0.6); opacity: 0; }
+  22% { opacity: 0.9; }
+  100% { transform: translateY(-52px) scale(1.3); opacity: 0; }
+}
+.spray-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: #c8ff1f;
+  filter: blur(1.5px);
+  animation: spray-rise 0.95s ease-out both;
+  pointer-events: none;
+}
+
+/* RUG peel: the sticker's corner lifts and curls as the rug is
+   yanked — the reveal reads as a peel-off, not a fade. */
+@keyframes peel-grow {
+  0%, 16% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+  30% { opacity: 1; }
+  58% { transform: scale(1) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1.18) rotate(9deg) translate(-7px, 7px); opacity: 0.95; }
+}
+.peel-flap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 76px;
+  height: 76px;
+  background: linear-gradient(225deg, transparent 49.5%, #8fa3c4 50%, #e9effc 82%, #ffffff 100%);
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  transform-origin: top right;
+  animation: peel-grow 1s ease-out both;
+  filter: drop-shadow(-3px 3px 4px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ---- The reveal gag, in three beats ----
+   RUG:  yank (accelerating ease-in) -> the suspension beat, the
+         creature hangs and looks down (~150ms) -> gravity fall,
+         tumble, landing squash, dust.
+   MOON: squash -> stretch liftoff on the candle -> hover settle,
+         with the real chart drawing itself underneath. */
+@keyframes rug-fall {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1, 1); }
+  18% { transform: translate(-8px, 2px) rotate(-1deg) scale(1, 1); }
+  30% { transform: translate(-34px, 8px) rotate(-5deg) scale(1, 1); }
+  45% { transform: translate(-38px, -8px) rotate(-6deg) scale(1, 1); }
+  68% { transform: translate(-32px, 36px) rotate(7deg) scale(1, 1); }
+  82% { transform: translate(-30px, 48px) rotate(3deg) scale(1.04, 0.9); }
+  100% { transform: translate(-30px, 42px) rotate(2deg) scale(1, 1); }
+}
+.rug-scene {
+  animation: rug-fall 1s cubic-bezier(0.5, 0, 0.8, 0.4) both;
+}
+
+@keyframes moon-launch {
+  0% { transform: translateY(0) scale(1, 1); }
+  18% { transform: translateY(7px) scale(1.07, 0.86); }
+  38% { transform: translateY(-28px) scale(0.96, 1.08); }
+  70% { transform: translateY(-40px) scale(1, 1.02); }
+  100% { transform: translateY(-32px) scale(1, 1); }
+}
+.moon-scene {
+  animation: moon-launch 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes xfade-out {
+  0%, 16% { opacity: 1; }
+  26%, 100% { opacity: 0; }
+}
+@keyframes xfade-in {
+  0%, 16% { opacity: 0; }
+  26%, 100% { opacity: 1; }
+}
+.xfade-out { animation: xfade-out 1s linear both; }
+.xfade-in { animation: xfade-in 1s linear both; }
+
+@keyframes dust-puff {
+  0% { transform: scale(0.4); opacity: 0; }
+  20% { opacity: 0.55; }
+  100% { transform: scale(2) translateY(-12px); opacity: 0; }
+}
+.dust {
+  animation: dust-puff 0.7s ease-out both;
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.draw-line {
+  stroke-dasharray: 100;
+  animation: draw-line 0.9s ease-out 0.3s both;
+}
+
+/* ---- Creature art integration ----
+   The token art ships as a square on its own navy. Pasted raw into the
+   card it reads as a sticker with hard edges (v1 defect). The art now
+   sits on a stage lit with the same navy and its edges feather out
+   into the card — designed, not glued. */
+.art-stage {
+  background:
+    radial-gradient(90% 90% at 50% 42%, rgba(38, 84, 160, 0.28) 0%, rgba(2, 20, 47, 0) 62%),
+    radial-gradient(120% 120% at 50% 50%, #0a1e40 0%, #050f22 78%);
+}
+
+/* ---- v3: the scene IS the data ----
+   A studio stage, not a picture frame: a soft spotlight cone from
+   above, a lit pool of floor where the creature stands, and the
+   corners falling off into darkness (vignette). The creature, its
+   beard, its puddle and its fuse carry every clue; the stage only
+   has to make them look like the cover of a game. */
+.scene-v3 {
+  background:
+    radial-gradient(75% 46% at 50% 0%, rgba(140, 185, 255, 0.16) 0%, transparent 70%),
+    radial-gradient(90% 62% at 50% 40%, rgba(46, 96, 178, 0.34) 0%, rgba(2, 20, 47, 0) 66%),
+    radial-gradient(130% 130% at 50% 50%, #0a1e40 0%, #040c1d 82%);
+  box-shadow: inset 0 0 44px rgba(0, 0, 0, 0.55);
+}
+
+/* The flame overlays (head fuse + timer cord) jitter like real fire —
+   a fast, small, irregular flicker anchored at the flame's base. */
+@keyframes flame-flicker {
+  0% { transform: translate(-50%, -88%) scale(1, 1) rotate(-1.6deg); }
+  35% { transform: translate(-50%, -90%) scale(1.07, 1.13) rotate(1.2deg); }
+  70% { transform: translate(-50%, -87%) scale(0.94, 0.92) rotate(-0.6deg); }
+  100% { transform: translate(-50%, -89%) scale(1.03, 1.06) rotate(1.8deg); }
+}
+.fuse-flame {
+  transform-origin: 50% 92%;
+  animation: flame-flicker 0.42s ease-in-out infinite alternate;
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+.glow-pulse {
+  animation: glow-pulse 1.6s ease-in-out infinite;
+}
+
+/* The puddle's shine breathes very slowly — still water catching the
+   stage light, not an effect competing with the creature. */
+@keyframes puddle-shimmer {
+  0%, 100% { opacity: 0.5; transform: translateX(-52%) scaleX(1); }
+  50% { opacity: 0.95; transform: translateX(-48%) scaleX(1.06); }
+}
+.puddle-shine {
+  animation: puddle-shimmer 4.2s ease-in-out infinite;
+}
+.art-blend {
+  -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, black 80%, transparent 99%);
+  mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, black 80%, transparent 99%);
+}
+
+/* Respect the reader: decorative motion off on request. */
+@media (prefers-reduced-motion: reduce) {
+  .breathe, .shake, .spark, .sweat-drop, .stamp, .rise,
+  .card-in, .rug-scene, .moon-scene, .xfade-in, .xfade-out,
+  .dust, .draw-line, .fuse-flame, .glow-pulse, .puddle-shine,
+  .splat-in, .spray-dot, .peel-flap {
+    animation: none !important;
+  }
+  .peel-flap { opacity: 0; }
+  .xfade-out { opacity: 0; }
+  .xfade-in { opacity: 1; }
+}
+
+/* ============================================================
+   BOOT SCENE — the deck getting shuffled (founder, 2026-12-09:
+   "como un mazo animado, con las cartas barajándose"). The
+   loading screen is THIS deck being prepared: stack -> split ->
+   riffle -> gather -> cut -> loop. Transform/opacity only;
+   per-card choreography rides on CSS vars (--sx split offset,
+   --sr split rotation, --cutx cut offset, --jrot stack jitter),
+   staggered by per-card animation-delay. */
+@keyframes shuffle-cycle {
+  0% { transform: translate(0, 0) rotate(var(--jrot)) scale(1); }
+  10% { transform: translate(0, 0) rotate(var(--jrot)) scale(1); }
+  24% { transform: translate(var(--sx), -12px) rotate(var(--sr)) scale(1); }
+  31% { transform: translate(calc(var(--sx) * 0.94), var(--ly)) rotate(var(--sr)) scale(1); }
+  38% { transform: translate(calc(var(--sx) * 0.45), -20px) rotate(calc(var(--sr) * 0.4)) scale(1); }
+  46% { transform: translate(0, 3px) rotate(calc(var(--jrot) * -1)) scale(1.04, 0.93); }
+  55% { transform: translate(0, 0) rotate(var(--jrot)) scale(1); }
+  67% { transform: translate(0, 0) rotate(var(--jrot)) scale(1); }
+  77% { transform: translate(var(--cutx), -5px) rotate(var(--jrot)) scale(1); }
+  87% { transform: translate(0, 4px) rotate(var(--jrot)) scale(1, 0.96); }
+  100% { transform: translate(0, 0) rotate(var(--jrot)) scale(1); }
+}
+.shuffle-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -46px;
+  margin-top: -64px;
+  animation: shuffle-cycle 3.6s cubic-bezier(0.37, 0, 0.3, 1) infinite;
+  will-change: transform;
+}
+/* The exit is a montage, not a cut: one last gather, the deck
+   shrinks back, the first game card stamps in over it, and only
+   then does the wall fade. */
+.shuffle-leaving .shuffle-card {
+  animation: none;
+  transition: transform 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.38s ease;
+  transform: translate(0, 0) rotate(var(--jrot)) scale(1) !important;
+}
+.shuffle-deck {
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.shuffle-leaving .shuffle-deck {
+  transform: scale(0.88);
+  opacity: 0.3;
+}
+.shuffle-hero {
+  opacity: 0;
+}
+.shuffle-leaving .shuffle-hero {
+  animation: stamp-in 0.45s 0.18s ease-out both;
+}
+.shuffle-root.shuffle-leaving {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease 0.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shuffle-card { animation: none !important; }
+  .shuffle-leaving .shuffle-hero { animation: none !important; opacity: 1; }
+  .shuffle-root.shuffle-leaving { transition: none; }
+}
